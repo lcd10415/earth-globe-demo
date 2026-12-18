@@ -80,8 +80,19 @@ class _GlobeHomePageState extends State<GlobeHomePage> {
           label: city.name,
           isLabelVisible: true,
           style: PointStyle(color: city.color, size: 7),
-          onTap: () => setState(() => _selected = city.name),
-          onHover: () => setState(() => _hover = city.name),
+          onTap: () {
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (!mounted) return;
+              setState(() => _selected = city.name);
+            });
+          },
+          onHover: () {
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (!mounted) return;
+              if (_hover == city.name) return;
+              setState(() => _hover = city.name);
+            });
+          },
         ),
       );
     }
